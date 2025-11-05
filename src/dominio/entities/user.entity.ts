@@ -1,4 +1,4 @@
-import { Password } from "../value-objects/password.vo";
+import { Password } from '../value-objects/password.vo';
 
 export class User {
   constructor(
@@ -43,9 +43,8 @@ export class User {
     nacionalidad: string,
     userName: string,
     celular: string,
-    estado: number
+    estado: number,
   ): User {
-
     const passwordVO = Password.fromString(password);
 
     return new User(
@@ -60,12 +59,12 @@ export class User {
       userName,
       celular,
       estado,
-      new Date()
+      new Date(),
     );
   }
 
   static update(
-    id:number,
+    id: number,
     email: string,
     password: string,
     nombres: string,
@@ -75,9 +74,8 @@ export class User {
     nacionalidad: string,
     userName: string,
     celular: string,
-    estado: number
+    estado: number,
   ): User {
-
     const passwordVO = Password.fromString(password);
 
     return new User(
@@ -92,7 +90,7 @@ export class User {
       userName,
       celular,
       estado,
-      new Date()
+      new Date(),
     );
   }
 
@@ -108,9 +106,8 @@ export class User {
     userName: string,
     celular: string,
     estado: number,
-    creadoEn: Date
+    creadoEn: Date,
   ): User {
-
     const passwordVO = Password.fromHash(hashedPassword);
 
     return new User(
@@ -125,7 +122,7 @@ export class User {
       userName,
       celular,
       estado,
-      creadoEn
+      creadoEn,
     );
   }
 
@@ -146,8 +143,7 @@ export class User {
       this.userName,
       this.celular,
       this.estado,
-      this.creadoEn
+      this.creadoEn,
     );
   }
-  
 }

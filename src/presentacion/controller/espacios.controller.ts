@@ -78,6 +78,6 @@ export class EspaciosController {
   @BearerAuthToken()
   @VersionDescription('1', 'Servico para listar los espacios comunitarios')
   listadoUsuarios(@Body() body: FilterEspaciosDto) {
-    return null;
+    return this.espaciosService.listEspacios(body);
   }
 }

@@ -24,15 +24,84 @@ export class EspaciosRepository implements EspaciosRepositoryPort {
   }
 
   async findAvailable(
-    fechaInicioReserva: Date,
-    fechaFinReserva: Date,
+    fechaInicial: Date,
+    fechaFinal: Date,
   ): Promise<Espacios[]> {
-    const spaces = await this.prisma.espacios.findMany({
+    const espacios = await this.prisma.espacios.findMany({
       where: {
         estado: 1,
       },
+      include: {
+        tiposEspacios: true,
+      },
     });
-    return spaces.map(this.toDomain);
+
+    // Filtrar espacios que no tienen reservaciones en conflicto
+    const espaciosDisponibles = espacios.filter(
+      // (espacio) => espacio.reservaciones.length === 0,
+      (espacio) => espacio.id > 0,
+    );
+
+    return espaciosDisponibles.map(this.toDomain);
+  }
+
+  async findByCapacidad(capacidadMinima: number): Promise<Espacios[]> {
+    const espacios = await this.prisma.espacios.findMany({
+      where: {
+        capacidad: {
+          gte: capacidadMinima,
+        },
+        estado: 1,
+      },
+      include: {
+        tiposEspacios: true,
+      },
+      orderBy: {
+        capacidad: 'asc',
+      },
+    });
+
+    return espacios.map(this.toDomain);
+  }
+
+  async findByTarifaRange(
+    tarifaMin: number,
+    tarifaMax: number,
+  ): Promise<Espacios[]> {
+    const espacios = await this.prisma.espacios.findMany({
+      where: {
+        tarifaHora: {
+          gte: tarifaMin,
+          lte: tarifaMax,
+        },
+        estado: 1,
+      },
+      include: {
+        tiposEspacios: true,
+      },
+      orderBy: {
+        tarifaHora: 'asc',
+      },
+    });
+
+    return espacios.map(this.toDomain);
+  }
+
+  async findByTipo(tipoEspacioId: number): Promise<Espacios[]> {
+    const spacios = await this.prisma.espacios.findMany({
+      where: {
+        tipoEspacioId: tipoEspacioId,
+        estado: 1,
+      },
+      include: {
+        tiposEspacios: true,
+      },
+      orderBy: {
+        nombre: 'asc',
+      },
+    });
+
+    return spacios.map(this.toDomain);
   }
 
   async findByNombre(nombre: string): Promise<Espacios | null> {

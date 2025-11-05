@@ -9,10 +9,10 @@ export interface EspaciosListOptions extends PaginationOptions {
 export interface EspaciosRepositoryPort {
   findAll(): Promise<Espacios[]>;
   findById(id: number): Promise<Espacios | null>;
-  findAvailable(
-    fechaInicioReserva: Date,
-    fechaFinReserva: Date,
-  ): Promise<Espacios[]>;
+  findAvailable(fechaInicial: Date, fechaFinal: Date): Promise<Espacios[]>;
+  findByCapacidad(capacidadMinima: number): Promise<Espacios[]>;
+  findByTarifaRange(tarifaMin: number, tarifaMax: number): Promise<Espacios[]>;
+  findByTipo(tipoEspacioId: number): Promise<Espacios[]>;
   findByNombre(nombre: String): Promise<Espacios | null>;
   createEspacio(espacio: Espacios): Promise<Espacios>;
   updateEspacio(espacio: Espacios): Promise<Espacios>;

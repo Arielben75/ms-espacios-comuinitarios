@@ -9,17 +9,16 @@ import { ParamValidatorPipe } from './presentacion/pipes/param-validator.pipe';
 import { DataBaseModule } from './modules/database.module';
 import { JwtModule } from '@nestjs/jwt';
 import { AuthModule } from './modules/auth.module';
-import { ReservacionesModule } from './modules/reservaciones.module';
 import { EspaciosModule } from './modules/espacios.module';
-
 
 @Module({
   imports: [
     ConfigModule.forRoot({
-      load:[configuration],
+      load: [configuration],
       expandVariables: true,
       isGlobal: true,
-      envFilePath: process.env.NODE_ENV === 'production' ? '.env.production' : '.env',
+      envFilePath:
+        process.env.NODE_ENV === 'production' ? '.env.production' : '.env',
     }),
     JwtModule.registerAsync({
       global: true,
@@ -31,7 +30,6 @@ import { EspaciosModule } from './modules/espacios.module';
     }),
     DataBaseModule,
     AuthModule,
-    ReservacionesModule,
     EspaciosModule,
   ],
   controllers: [AppController],
